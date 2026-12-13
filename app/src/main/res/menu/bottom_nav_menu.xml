@@ -12,6 +12,11 @@
         android:id="@+id/nav_journal"
         android:icon="@drawable/ic_nav_journal"
         android:title="@string/title_journal" />
+    <!-- Pertemuan 12: menu Catatan Hati (Room Database) -->
+    <item
+        android:id="@+id/note"
+        android:icon="@drawable/ic_notes"
+        android:title="@string/title_notes" />
     <item
         android:id="@+id/nav_profile"
         android:icon="@drawable/ic_nav_profile"

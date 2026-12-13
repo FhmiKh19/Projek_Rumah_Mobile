@@ -8,6 +8,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
+import com.example.projek_rumah_fahmi.Konseling.KonselingActivity
 import com.example.projek_rumah_fahmi.LoginActivity
 import com.example.projek_rumah_fahmi.MainActivity
 import com.example.projek_rumah_fahmi.TutorialActivity
@@ -40,6 +41,11 @@ class ProfileFragment : Fragment() {
         // Buka Tutorial / Panduan Aplikasi
         binding.btnOpenTutorial.setOnClickListener {
             startActivity(Intent(requireContext(), TutorialActivity::class.java))
+        }
+
+        // Pertemuan 13: buka fitur Konseling Online (REST API Supabase)
+        binding.btnOpenKonseling.setOnClickListener {
+            startActivity(Intent(requireContext(), KonselingActivity::class.java))
         }
 
         // Settings items clicks

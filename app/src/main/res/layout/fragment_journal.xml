@@ -7,7 +7,7 @@
     android:background="@color/background"
     tools:context=".Journal.JournalFragment">
 
-    <!-- Top App Bar -->
+    <!-- Top App Bar & TabLayout (Pola Pertemuan 10) -->
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -31,12 +31,13 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="10dp"
                 android:layout_weight="1"
-                android:text="Journal"
+                android:text="Journal &amp; Space"
                 android:textColor="@color/text_primary"
                 android:textSize="18sp"
                 android:textStyle="bold" />
 
             <ImageView
+                android:id="@+id/imgNotificationTop"
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:layout_marginEnd="16dp"
@@ -51,22 +52,40 @@
                 app:strokeWidth="1.5dp">
 
                 <ImageView
+                    android:id="@+id/imgAvatarJournal"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:scaleType="centerCrop"
                     android:src="@drawable/man" />
             </com.google.android.material.card.MaterialCardView>
         </LinearLayout>
+
+        <!-- TabLayout Kustom MindSpace (Pertemuan 10: Tahap 1.1, 2.1, 2.2) -->
+        <com.google.android.material.tabs.TabLayout
+            android:id="@+id/tabLayoutJournal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/surface"
+            app:tabGravity="fill"
+            app:tabIndicatorColor="@color/primary"
+            app:tabIndicatorFullWidth="false"
+            app:tabIndicatorHeight="3dp"
+            app:tabMode="fixed"
+            app:tabRippleColor="#155B6FE8"
+            app:tabSelectedTextColor="@color/primary"
+            app:tabTextColor="@color/text_secondary" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/divider" />
     </com.google.android.material.appbar.AppBarLayout>
 
-    <!-- ListView for Journal Entries with Header & Footer -->
-    <ListView
-        android:id="@+id/listJournalEntries"
+    <!-- ViewPager2 untuk Menampung 3 Tab Konten (Pertemuan 10) -->
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/viewPagerJournal"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:clipToPadding="false"
-        android:divider="@null"
-        android:dividerHeight="0dp"
         app:layout_behavior="@string/appbar_scrolling_view_behavior" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

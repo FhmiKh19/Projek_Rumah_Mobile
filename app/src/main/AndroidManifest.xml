@@ -2,6 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Izin Akses Internet untuk Memuat Gambar (Pertemuan 10) -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -45,6 +48,25 @@
         <!-- Halaman Detail Jurnal -->
         <activity
             android:name=".DetailActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Pertemuan 12: Form Catatan Hati (Room Database) -->
+        <activity
+            android:name=".Note.NoteFormActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Pertemuan 13: Konseling Online (REST API Supabase) -->
+        <activity
+            android:name=".Konseling.KonselingActivity"
+            android:exported="false" />
+        <activity
+            android:name=".Konseling.KonselorFormActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".Konseling.JadwalFormActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 

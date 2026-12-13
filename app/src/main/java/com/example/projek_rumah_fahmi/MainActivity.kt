@@ -10,6 +10,7 @@ import androidx.fragment.app.Fragment
 import com.example.projek_rumah_fahmi.Home.HomeFragment
 import com.example.projek_rumah_fahmi.Journal.JournalFragment
 import com.example.projek_rumah_fahmi.Mood.MoodFragment
+import com.example.projek_rumah_fahmi.Note.FragmentNote
 import com.example.projek_rumah_fahmi.Profile.ProfileFragment
 import com.example.projek_rumah_fahmi.databinding.ActivityMainBinding
 
@@ -56,6 +57,11 @@ class MainActivity : AppCompatActivity() {
                 }
                 R.id.nav_journal -> {
                     replaceFragment(JournalFragment())
+                    true
+                }
+                // Pertemuan 12: halaman Catatan Hati (Room Database)
+                R.id.note -> {
+                    replaceFragment(FragmentNote())
                     true
                 }
                 R.id.nav_profile -> {
