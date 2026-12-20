@@ -51,6 +51,14 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
+        <!-- Pertemuan 5 & 7: Pusat Info (ListView) dan WebView artikel -->
+        <activity
+            android:name=".Info.InfoActivity"
+            android:exported="false" />
+        <activity
+            android:name=".Info.WebViewActivity"
+            android:exported="false" />
+
         <!-- Pertemuan 12: Form Catatan Hati (Room Database) -->
         <activity
             android:name=".Note.NoteFormActivity"

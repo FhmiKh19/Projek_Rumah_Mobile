@@ -9,6 +9,9 @@
         <item name="android:windowBackground">@color/background</item>
         <item name="android:statusBarColor">@color/background</item>
         <item name="android:windowLightStatusBar">true</item>
+        <!-- Font Poppins dari grand design dipakai di seluruh aplikasi -->
+        <item name="android:fontFamily">@font/poppins</item>
+        <item name="fontFamily">@font/poppins</item>
         <!-- Terapkan style BottomNav secara global -->
         <item name="bottomNavigationStyle">@style/Widget.MindSpace.BottomNavigation</item>
     </style>
@@ -25,11 +28,15 @@
     </style>
 
     <style name="BottomNav.TextActive" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:fontFamily">@font/poppins</item>
+        <item name="fontFamily">@font/poppins</item>
         <item name="android:textSize">11sp</item>
         <item name="android:textStyle">bold</item>
     </style>
 
     <style name="BottomNav.TextInactive" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:fontFamily">@font/poppins</item>
+        <item name="fontFamily">@font/poppins</item>
         <item name="android:textSize">11sp</item>
         <item name="android:textStyle">normal</item>
     </style>
