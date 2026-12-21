@@ -1,16 +1,21 @@
 package com.example.projek_rumah_fahmi.Mood
 
+import android.content.res.ColorStateList
+import android.graphics.Color
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
+import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import com.example.projek_rumah_fahmi.MainActivity
 import com.example.projek_rumah_fahmi.R
 import com.example.projek_rumah_fahmi.databinding.FragmentMoodBinding
+import com.google.android.material.card.MaterialCardView
 import com.google.android.material.snackbar.Snackbar
 
 class MoodFragment : Fragment() {
@@ -18,7 +23,7 @@ class MoodFragment : Fragment() {
     private var _binding: FragmentMoodBinding? = null
     private val binding get() = _binding!!
 
-    private var selectedMood = "Calm"
+    private var selectedMood = MoodPrefs.DEFAULT_MOOD
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -31,7 +36,8 @@ class MoodFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Setup Mood Selection
+        // Setup Mood Selection (tampilkan mood yang tersimpan, default Calm)
+        selectMood(MoodPrefs.get(requireContext()))
         binding.cardOptionHappy.setOnClickListener { selectMood("Happy") }
         binding.cardOptionCalm.setOnClickListener { selectMood("Calm") }
         binding.cardOptionOkay.setOnClickListener { selectMood("Okay") }
@@ -92,45 +98,46 @@ class MoodFragment : Fragment() {
 
     private fun selectMood(mood: String) {
         selectedMood = mood
-        val primaryColor = ContextCompat.getColor(requireContext(), R.color.primary)
-        val defaultBorderColor = ContextCompat.getColor(requireContext(), R.color.card_border)
+        MoodPrefs.set(requireContext(), mood)
+        val ctx = requireContext()
+        val primary = ContextCompat.getColor(ctx, R.color.primary)
+        val textPrimary = ContextCompat.getColor(ctx, R.color.text_primary)
+        val density = resources.displayMetrics.density
 
-        // Reset all borders
-        binding.cardOptionHappy.strokeColor = ContextCompat.getColor(requireContext(), R.color.mood_happy_border)
-        binding.cardOptionHappy.strokeWidth = 2
-        binding.cardOptionCalm.strokeColor = defaultBorderColor
-        binding.cardOptionCalm.strokeWidth = 2
-        binding.cardOptionOkay.strokeColor = ContextCompat.getColor(requireContext(), R.color.mood_okay_border)
-        binding.cardOptionOkay.strokeWidth = 2
-        binding.cardOptionSad.strokeColor = ContextCompat.getColor(requireContext(), R.color.mood_sad_border)
-        binding.cardOptionSad.strokeWidth = 2
-        binding.cardOptionAnxious.strokeColor = ContextCompat.getColor(requireContext(), R.color.mood_anxious_border)
-        binding.cardOptionAnxious.strokeWidth = 2
+        val options = listOf(
+            MoodOption("Happy", binding.cardOptionHappy, binding.txtMoodHappy, binding.badgeCurrentHappy, binding.indicatorHappy),
+            MoodOption("Calm", binding.cardOptionCalm, binding.txtMoodCalm, binding.badgeCurrentCalm, binding.indicatorCalm),
+            MoodOption("Okay", binding.cardOptionOkay, binding.txtMoodOkay, binding.badgeCurrentOkay, binding.indicatorOkay),
+            MoodOption("Sad", binding.cardOptionSad, binding.txtMoodSad, binding.badgeCurrentSad, binding.indicatorSad),
+            MoodOption("Anxious", binding.cardOptionAnxious, binding.txtMoodAnxious, binding.badgeCurrentAnxious, binding.indicatorAnxious)
+        )
 
-        // Highlight selected
-        when (mood) {
-            "Happy" -> {
-                binding.cardOptionHappy.strokeColor = primaryColor
-                binding.cardOptionHappy.strokeWidth = 5
-            }
-            "Calm" -> {
-                binding.cardOptionCalm.strokeColor = primaryColor
-                binding.cardOptionCalm.strokeWidth = 5
-            }
-            "Okay" -> {
-                binding.cardOptionOkay.strokeColor = primaryColor
-                binding.cardOptionOkay.strokeWidth = 5
-            }
-            "Sad" -> {
-                binding.cardOptionSad.strokeColor = primaryColor
-                binding.cardOptionSad.strokeWidth = 5
-            }
-            "Anxious" -> {
-                binding.cardOptionAnxious.strokeColor = primaryColor
-                binding.cardOptionAnxious.strokeWidth = 5
+        for (option in options) {
+            val isSelected = option.mood == mood
+            option.card.strokeColor =
+                if (isSelected) primary else ContextCompat.getColor(ctx, MoodPrefs.borderColor(option.mood))
+            option.card.strokeWidth = ((if (isSelected) 2f else 1f) * density).toInt()
+            option.title.setTextColor(if (isSelected) primary else textPrimary)
+            option.badge.visibility = if (isSelected) View.VISIBLE else View.GONE
+            if (isSelected) {
+                option.indicator.setBackgroundResource(R.drawable.bg_circle_purple)
+                option.indicator.backgroundTintList = null
+                option.indicator.setImageResource(R.drawable.ic_check)
+            } else {
+                option.indicator.setBackgroundResource(R.drawable.bg_chip)
+                option.indicator.backgroundTintList = ColorStateList.valueOf(Color.WHITE)
+                option.indicator.setImageDrawable(null)
             }
         }
     }
+
+    private data class MoodOption(
+        val mood: String,
+        val card: MaterialCardView,
+        val title: TextView,
+        val badge: TextView,
+        val indicator: ImageView
+    )
 
     override fun onDestroyView() {
         super.onDestroyView()

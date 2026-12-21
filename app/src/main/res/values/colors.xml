@@ -24,6 +24,7 @@
 
     <color name="mood_calm_bg">#EDEFFE</color>
     <color name="mood_calm_border">#5B6FE8</color>
+    <color name="mood_calm_border_soft">#CDD3FA</color>
     <color name="mood_calm_text">#4353C4</color>
 
     <color name="mood_okay_bg">#E6F8EE</color>

@@ -10,9 +10,11 @@ import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import com.example.projek_rumah_fahmi.MainActivity
+import com.example.projek_rumah_fahmi.Mood.MoodPrefs
 import com.example.projek_rumah_fahmi.R
 import com.example.projek_rumah_fahmi.TutorialActivity
 import com.example.projek_rumah_fahmi.databinding.FragmentHomeBinding
+import com.google.android.material.card.MaterialCardView
 import com.google.android.material.snackbar.Snackbar
 
 class HomeFragment : Fragment() {
@@ -40,25 +42,21 @@ class HomeFragment : Fragment() {
             startActivity(Intent(requireContext(), TutorialActivity::class.java))
         }
 
-        // Quick mood pick reactions
-        binding.cardMoodHappy.setOnClickListener {
-            Snackbar.make(binding.root, "Senang melihatmu bahagia hari ini! 😄", Snackbar.LENGTH_SHORT).show()
-        }
-
-        binding.cardMoodCalm.setOnClickListener {
-            Snackbar.make(binding.root, "Ketenangan adalah kunci kedamaian batin. 😌", Snackbar.LENGTH_SHORT).show()
-        }
-
-        binding.cardMoodOkay.setOnClickListener {
-            Snackbar.make(binding.root, "Hari yang tenang dan seimbang. Tetap semangat! 😐", Snackbar.LENGTH_SHORT).show()
-        }
-
-        binding.cardMoodSad.setOnClickListener {
-            Snackbar.make(binding.root, "Tidak apa-apa merasa sedih. Ambil jeda sejenak ya. 😔", Snackbar.LENGTH_SHORT).show()
-        }
-
-        binding.cardMoodAnxious.setOnClickListener {
-            Snackbar.make(binding.root, "Tarik napas dalam-dalam. Semua akan baik-baik saja. 😰", Snackbar.LENGTH_SHORT).show()
+        // Quick mood pick: kartu yang diklik jadi terpilih (sinkron dengan halaman Mood)
+        highlightHomeMood(MoodPrefs.get(requireContext()))
+        val moodMessages = mapOf(
+            "Happy" to "Senang melihatmu bahagia hari ini! 😄",
+            "Calm" to "Ketenangan adalah kunci kedamaian batin. 😌",
+            "Okay" to "Hari yang tenang dan seimbang. Tetap semangat! 😐",
+            "Sad" to "Tidak apa-apa merasa sedih. Ambil jeda sejenak ya. 😔",
+            "Anxious" to "Tarik napas dalam-dalam. Semua akan baik-baik saja. 😰"
+        )
+        for ((mood, views) in homeMoodViews()) {
+            views.first.setOnClickListener {
+                MoodPrefs.set(requireContext(), mood)
+                highlightHomeMood(mood)
+                Snackbar.make(binding.root, moodMessages.getValue(mood), Snackbar.LENGTH_SHORT).show()
+            }
         }
 
         // Navigasi ke Tab Mood Check-in
@@ -117,6 +115,29 @@ class HomeFragment : Fragment() {
         }
         binding.gridItemStats.setOnClickListener {
             Snackbar.make(binding.root, "Fitur Statistik akan segera hadir! 📊", Snackbar.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun homeMoodViews(): Map<String, Pair<MaterialCardView, TextView>> = mapOf(
+        "Happy" to (binding.cardMoodHappy to binding.txtHomeMoodHappy),
+        "Calm" to (binding.cardMoodCalm to binding.txtHomeMoodCalm),
+        "Okay" to (binding.cardMoodOkay to binding.txtHomeMoodOkay),
+        "Sad" to (binding.cardMoodSad to binding.txtHomeMoodSad),
+        "Anxious" to (binding.cardMoodAnxious to binding.txtHomeMoodAnxious)
+    )
+
+    private fun highlightHomeMood(selected: String) {
+        val ctx = requireContext()
+        val primary = ContextCompat.getColor(ctx, R.color.primary)
+        val textPrimary = ContextCompat.getColor(ctx, R.color.text_primary)
+        val density = resources.displayMetrics.density
+        for ((mood, views) in homeMoodViews()) {
+            val (card, label) = views
+            val isSelected = mood == selected
+            card.strokeColor =
+                if (isSelected) primary else ContextCompat.getColor(ctx, MoodPrefs.borderColor(mood))
+            card.strokeWidth = ((if (isSelected) 2f else 1f) * density).toInt()
+            label.setTextColor(if (isSelected) primary else textPrimary)
         }
     }
 

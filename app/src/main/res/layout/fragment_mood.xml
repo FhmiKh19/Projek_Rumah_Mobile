@@ -171,13 +171,36 @@
                         android:layout_weight="1"
                         android:orientation="vertical">
 
-                        <TextView
+                        <LinearLayout
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Happy"
-                            android:textColor="@color/text_primary"
-                            android:textSize="15sp"
-                            android:textStyle="bold" />
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/txtMoodHappy"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Happy"
+                                android:textColor="@color/text_primary"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/badgeCurrentHappy"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="8dp"
+                                android:background="@drawable/bg_chip"
+                                android:backgroundTint="#D9DEFC"
+                                android:paddingHorizontal="8dp"
+                                android:paddingVertical="2dp"
+                                android:text="CURRENT"
+                                android:textColor="@color/primary"
+                                android:textSize="9sp"
+                                android:textStyle="bold"
+                                android:visibility="gone" />
+                        </LinearLayout>
 
                         <TextView
                             android:layout_width="wrap_content"
@@ -188,12 +211,13 @@
                             android:textSize="12sp" />
                     </LinearLayout>
 
-                    <View
+                    <ImageView
                         android:id="@+id/indicatorHappy"
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
                         android:background="@drawable/bg_chip"
-                        android:backgroundTint="#FFFFFF" />
+                        android:backgroundTint="#FFFFFF"
+                        android:padding="4dp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
@@ -241,6 +265,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
+                                android:id="@+id/txtMoodCalm"
                                 android:text="Calm"
                                 android:textColor="@color/primary"
                                 android:textSize="15sp"
@@ -254,6 +279,7 @@
                                 android:backgroundTint="#D9DEFC"
                                 android:paddingHorizontal="8dp"
                                 android:paddingVertical="2dp"
+                                android:id="@+id/badgeCurrentCalm"
                                 android:text="CURRENT"
                                 android:textColor="@color/primary"
                                 android:textSize="9sp"
@@ -314,13 +340,36 @@
                         android:layout_weight="1"
                         android:orientation="vertical">
 
-                        <TextView
+                        <LinearLayout
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Okay"
-                            android:textColor="@color/text_primary"
-                            android:textSize="15sp"
-                            android:textStyle="bold" />
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/txtMoodOkay"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Okay"
+                                android:textColor="@color/text_primary"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/badgeCurrentOkay"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="8dp"
+                                android:background="@drawable/bg_chip"
+                                android:backgroundTint="#D9DEFC"
+                                android:paddingHorizontal="8dp"
+                                android:paddingVertical="2dp"
+                                android:text="CURRENT"
+                                android:textColor="@color/primary"
+                                android:textSize="9sp"
+                                android:textStyle="bold"
+                                android:visibility="gone" />
+                        </LinearLayout>
 
                         <TextView
                             android:layout_width="wrap_content"
@@ -331,12 +380,13 @@
                             android:textSize="12sp" />
                     </LinearLayout>
 
-                    <View
+                    <ImageView
                         android:id="@+id/indicatorOkay"
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
                         android:background="@drawable/bg_chip"
-                        android:backgroundTint="#FFFFFF" />
+                        android:backgroundTint="#FFFFFF"
+                        android:padding="4dp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
@@ -375,13 +425,36 @@
                         android:layout_weight="1"
                         android:orientation="vertical">
 
-                        <TextView
+                        <LinearLayout
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Sad"
-                            android:textColor="@color/text_primary"
-                            android:textSize="15sp"
-                            android:textStyle="bold" />
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/txtMoodSad"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Sad"
+                                android:textColor="@color/text_primary"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/badgeCurrentSad"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="8dp"
+                                android:background="@drawable/bg_chip"
+                                android:backgroundTint="#D9DEFC"
+                                android:paddingHorizontal="8dp"
+                                android:paddingVertical="2dp"
+                                android:text="CURRENT"
+                                android:textColor="@color/primary"
+                                android:textSize="9sp"
+                                android:textStyle="bold"
+                                android:visibility="gone" />
+                        </LinearLayout>
 
                         <TextView
                             android:layout_width="wrap_content"
@@ -392,12 +465,13 @@
                             android:textSize="12sp" />
                     </LinearLayout>
 
-                    <View
+                    <ImageView
                         android:id="@+id/indicatorSad"
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
                         android:background="@drawable/bg_chip"
-                        android:backgroundTint="#FFFFFF" />
+                        android:backgroundTint="#FFFFFF"
+                        android:padding="4dp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
@@ -436,13 +510,36 @@
                         android:layout_weight="1"
                         android:orientation="vertical">
 
-                        <TextView
+                        <LinearLayout
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Anxious"
-                            android:textColor="@color/text_primary"
-                            android:textSize="15sp"
-                            android:textStyle="bold" />
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/txtMoodAnxious"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Anxious"
+                                android:textColor="@color/text_primary"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/badgeCurrentAnxious"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="8dp"
+                                android:background="@drawable/bg_chip"
+                                android:backgroundTint="#D9DEFC"
+                                android:paddingHorizontal="8dp"
+                                android:paddingVertical="2dp"
+                                android:text="CURRENT"
+                                android:textColor="@color/primary"
+                                android:textSize="9sp"
+                                android:textStyle="bold"
+                                android:visibility="gone" />
+                        </LinearLayout>
 
                         <TextView
                             android:layout_width="wrap_content"
@@ -453,12 +550,13 @@
                             android:textSize="12sp" />
                     </LinearLayout>
 
-                    <View
+                    <ImageView
                         android:id="@+id/indicatorAnxious"
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
                         android:background="@drawable/bg_chip"
-                        android:backgroundTint="#FFFFFF" />
+                        android:backgroundTint="#FFFFFF"
+                        android:padding="4dp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 

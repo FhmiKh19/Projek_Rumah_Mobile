@@ -195,6 +195,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:id="@+id/txtHomeMoodHappy"
                             android:layout_marginTop="4dp"
                             android:text="Happy"
                             android:textColor="@color/text_primary"
@@ -231,6 +232,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:id="@+id/txtHomeMoodCalm"
                             android:layout_marginTop="4dp"
                             android:text="Calm"
                             android:textColor="@color/primary"
@@ -267,6 +269,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:id="@+id/txtHomeMoodOkay"
                             android:layout_marginTop="4dp"
                             android:text="Okay"
                             android:textColor="@color/text_primary"
@@ -303,6 +306,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:id="@+id/txtHomeMoodSad"
                             android:layout_marginTop="4dp"
                             android:text="Sad"
                             android:textColor="@color/text_primary"
@@ -339,6 +343,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:id="@+id/txtHomeMoodAnxious"
                             android:layout_marginTop="4dp"
                             android:text="Anxious"
                             android:textColor="@color/text_primary"
